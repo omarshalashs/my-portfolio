@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Omar Shalash — Portfolio</title>
+  <meta name="description" content="Omar Shalash — Communications & Computer Engineer | Networks • Web Development • System Design" />
+  <link rel="icon" type="image/png" href="images/my photo.jpg">
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg:#0f1724;
+      --card:#0b1220;
+      --muted:#9aa4b2;
+      --accent:#6ee7b7;
+      --glass: rgba(255,255,255,0.03);
+      --radius:16px;
+      --max-width:1100px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;}
+    body{
+      margin:0;
+      font-family:Inter,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial;
+      background:linear-gradient(180deg,var(--bg) 0%, #08101a 100%);
+      color:#e6eef6;
+ -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.5;
+      padding:48px 20px;
+      /* display:flex; justify-content:center; align-items:flex-start;  <- حُذف */
+    }
+
+    .container{
+      width:100%;
+      max-width:var(--max-width);
+      margin:0 auto;
+    }
+
+    header{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:16px;
+      margin-bottom:28px;
+    }
+    .brand{
+      display:flex;align-items:center;gap:12px;
+    }
+    .logo{
+      width:56px;height:56px;border-radius:12px;background:linear-gradient(135deg,var(--accent),#60a5fa);display:flex;align-items:center;justify-content:center;font-weight:700;color:#072024;font-size:18px;box-shadow:0 6px 18px rgba(12,20,30,0.6);
+    }
+    .brand h1{font-size:16px;margin:0}
+    .brand p{margin:0;font-size:12px;color:var(--muted)}
+
+    nav{display:flex;gap:12px;align-items:center}
+    .btn{background:transparent;border:1px solid rgba(255,255,255,0.06);padding:10px 14px;border-radius:10px;color:var(--muted);font-weight:600;cursor:pointer}
+    .btn.primary{background:linear-gradient(90deg,var(--accent),#60a5fa);color:#022; border:none}
+ .hero{
+      display:grid;grid-template-columns:1fr 420px;gap:24px;align-items:center;margin-bottom:28px;
+    }
+    .card{background:var(--card);border-radius:var(--radius);padding:28px;box-shadow:0 8px 30px rgba(2,6,23,0.6);}
+
+    .intro h2{margin:0 0 8px 0;font-size:28px}
+    .intro p{color:var(--muted);margin:0 0 18px 0}
+    .cta{display:flex;gap:12px}
+
+    .profile{
+      display:flex;flex-direction:column;gap:14px;align-items:center;text-align:center;padding:26px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border-radius:12px;
+    }
+    .avatar{width:140px;height:140px;border-radius:18px;background:linear-gradient(135deg,#1f2937,#111827);display:flex;align-items:center;justify-content:center;font-size:42px;font-weight:700;color:var(--accent);}
+
+    .profile p{margin:0;color:var(--muted);font-size:14px}
+
+    /* Services */
+    .services{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:20px}
+    .service{padding:18px;border-radius:12px;background:var(--glass);border:1px solid rgba(255,255,255,0.03)}
+    .service h4{margin:0 0 8px 0}
+    .service p{margin:0;color:var(--muted);font-size:13px}
+
+    /* Projects */
+    .projects{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:20px}
+    .project{border-radius:12px;overflow:hidden;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));}
+    .project .meta{padding:16px}
+  .project h3{margin:0 0 6px 0}
+    .project p{margin:0;color:var(--muted);font-size:13px}
+    .project .tags{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+    .tag{font-size:12px;padding:6px 8px;border-radius:8px;background:rgba(255,255,255,0.03);color:var(--muted)}
+
+    /* Contact */
+    .contact-grid{display:grid;grid-template-columns:1fr 420px;gap:20px;margin-top:18px}
+    form{display:flex;flex-direction:column;gap:12px}
+    input,textarea{background:transparent;border:1px solid rgba(255,255,255,0.06);padding:12px;border-radius:8px;color:inherit}
+    textarea{min-height:140px;resize:vertical}
+
+    footer{margin-top:30px;display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:13px}
+
+    /* Responsiveness */
+    @media (max-width:1000px){
+      .hero, .contact-grid{grid-template-columns:1fr}
+      .services, .projects{grid-template-columns:repeat(2,1fr)}
+      .profile{padding:18px}
+    }
+    @media (max-width:640px){
+      .services, .projects{grid-template-columns:1fr}
+      body{padding:24px}
+      .logo{width:48px;height:48px}
+    }
+
+    /* small utilities */
+    .muted{color:var(--muted)}
+    .kbd{background:rgba(255,255,255,0.03);padding:6px 8px;border-radius:6px;font-weight:600}
+
+  </style>
+</head>
+<body>
+  <div class="container">
+ <header>
+      <div class="brand">
+        <div class="logo">OS</div>
+        <div>
+          <h1>Omar Shalash</h1>
+          <p>Communications & Computer Engineer</p>
+        </div>
+      </div>
+
+      <nav>
+        <button class="btn" onclick="scrollToId('about')">About</button>
+        <button class="btn" onclick="scrollToId('services')">Services</button>
+        <button class="btn" onclick="scrollToId('projects')">Projects</button>
+        <button class="btn" onclick="scrollToId('contact')">Contact</button>
+      </nav>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="card intro">
+        <h2>Hi, I'm <span style="color:var(--accent)">Omar Shalash</span></h2>
+        <p class="muted">I am an electrical engineer specializing in (communications and computers) and I have experience in web design and website development.</p>
+
+        <div class="cta">
+          <a class="btn primary" href="#projects">See my work</a>
+          <a class="btn" href="#contact">Hire me</a>
+        </div>
+
+        <div style="margin-top:18px;display:flex;gap:12px;align-items:center">
+          <div style="display:flex;gap:10px;align-items:center">
+            <div class="kbd">Available for Hire</div>
+    <div class="muted" style="font-size:13px">Egypt</div>
+          </div>
+        </div>
+
+        <!-- Quick highlights -->
+        <div style="margin-top:18px;display:flex;gap:12px;flex-wrap:wrap">
+          <div class="kbd">Networks</div>
+          <div class="kbd">Web Dev</div>
+          <div class="kbd">System Design</div>
+          <div class="kbd">Frontend Design </div>
+        </div>
+      </div>
+
+      <aside class="card profile">
+        <img src="images/my photo.jpg" alt="Omar Shalash" style="width:160px; height:160px; border-radius:50%; border:4px solid #ccc; object-fit:contain; background-color:#fff; display:block;">
+        <h3 style="margin:0">Omar Shalash</h3>
+        <p class="muted">Engineer • Network & Web Developer</p>
+        <p class="muted" style="font-size:14px">I deliver practical solutions for network reliability, secure connectivity, and fast user experiences on web platforms.</p>
+        <div style="display:flex;gap:8px;margin-top:8px">
+          <a class="btn" href="#contact">Let's talk</a>
+          <a class="btn" href="my cv.pdf" onclick="downloadResume()">📄 My CV</a>
+        </div>
+      </aside>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="card" style="margin-bottom:18px">
+      <h2 style="margin-top:0">About</h2>
+      <p class="muted">I graduated in 2025 with a degree in Engineering (Tanta university) Department of Electrical Engineering , specializing in (communications and computers) , I have experience in web design and website development </p>
+  <div style="display:flex;gap:14px;margin-top:16px;flex-wrap:wrap">
+        <div style="min-width:180px">
+          <strong>Experience</strong>
+          <div class="muted">
+            <p>"Trained at (Forward Company) in telecommunications and network engineering where worked on installation and finishing projects, applying practical networking solutions".</p>
+            <p>"Trained at (Arab Contractors) as a Network Engineer, focusing on tower and site network installations where Gained practical experience in configuring and maintaining network infrastructure across multiple sites".</p>
+          </div>
+        </div>
+        <div style="min-width:180px; margin-top:16px;">
+          <strong>Skills</strong>
+          <div class="muted">Networking,Mobile Communication Systems, HTML/CSS/JS, Linux, Web Dev, System Design</div>
+
+          <strong style="margin-top:12px; display:block;">Languages</strong>
+          <div class="muted">Arabic (native), English (fluent)</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services">
+      <h2 style="margin-top:0">Services</h2>
+      <div class="services" style="margin-top:12px">
+        <div class="service">
+          <h4>Network Design & Implementation</h4>
+          <p class="muted">LAN/WAN architecture, VLANs, routing, switching, wireless deployment and secure remote access.</p>
+        </div>
+        <div class="service">
+          <h4>Web Development</h4>
+<p class="muted">Responsive & accessible websites, static or dynamic, optimized for performance and SEO-friendly.</p>
+        </div>
+        <div class="service">
+          <h4>Technical Support & Maintenance</h4>
+          <p class="muted">Monitoring, troubleshooting, backups, and on-call support to keep systems online and healthy.</p>
+        </div>
+      </div>
+    </section>
+
+  <section id="projects" style="margin-top:18px">
+  <h2 style="margin-top:0">Selected Projects</h2>
+
+ <!-- Project 1-->
+  <article class="project" style="margin-bottom:40px;">
+    <div class="carousel">
+      <button class="prev">&lt;</button>
+      <div class="carousel-images">
+        <img src="images/s1.jpg" alt="Project Image 1">
+        <img src="images/s2.jpg" alt="Project Image 2">
+        <img src="images/s3.jpg" alt="Project Image 3">
+        <img src="images/s4.jpg" alt="Project Image 3">
+        <img src="images/s5.jpg" alt="Project Image 3">
+        <img src="images/s6.jpg" alt="Project Image 3">
+        <img src="images/s7.jpg" alt="Project Image 3">
+        <img src="images/s7.jpg" alt="Project Image 3">
+
+         <video controls style="width:100%;flex-shrink:0;object-fit:cover;height:100%;">
+         <source src="videos/project2.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+      </video>
+
+  </div>
+      <button class="next">&gt;</button>
+    </div>
+    <div class="meta">
+      <h3>Madinaty Al-Alamia (Construction Company Website & Brand Setup)</h3>
+      <p class="muted">A complete digital solution for Madinaty Al-Alamia, a construction and engineering company.
+                       Built a modern, responsive website using HTML, CSS, and JavaScript, set up their domain and professional emails, created personalized email signatures, designed a company profile, and developed a custom engineers’ vest—all to strengthen the company’s professional identity and online presenc.</p>
+      <div class="tags">
+        <span class="tag">HTML</span>
+        <span class="tag">Performance</span>
+        <span class="tag">Accessibility</span>
+      </div>
+    </div>
+  </article>
+
+  <!-- Project 2 -->
+  <article class="project" style="margin-bottom:40px;">
+    <div class="carousel">
+      <button class="prev">&lt;</button>
+      <div class="carousel-images">
+        <img src="images/om1.jpg" alt="Project Image 1">
+        <img src="images/om2.jpg" alt="Project Image 2">
+        <img src="images/om3.jpg" alt="Project Image 3">
+        <img src="images/om4.jpg" alt="Project Image 3">
+        <img src="images/om5.jpg" alt="Project Image 3">
+        <img src="images/om6.jpg" alt="Project Image 3">
+        <img src="images/om7.jpg" alt="Project Image 3">
+        <img src="images/om8.jpg" alt="Project Image 3">
+         <video controls style="width:100%;flex-shrink:0;object-fit:cover;height:100%;">
+         <source src="videos/project.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+      </video>
+
+      </div>
+      <button class="next">&gt;</button>
+    </div>
+    <div class="meta">
+      <h3>Clothing Store Website (Frontend)</h3>
+      <p class="muted">An online clothing store website built with HTML, CSS, and JavaScript, allowing users to browse, select, and purchase products easily with Visa and Fawry payment options.
+                       Designed with a modern and responsive interface.</p>
+      <div class="tags">
+        <span class="tag">HTML</span>
+        <span class="tag">Performance</span>
+        <span class="tag">Accessibility</span>
+      </div>
+    </div>
+  </article>
+
+
+<style>
+.carousel {
+  position: relative;
+  width: 100%;
+  height: 400px; /* الصورة كبيرة لتبهر العين */
+  overflow: hidden;
+  border-radius: 12px;
+  margin-bottom: 12px;
+}
+
+.carousel-images {
+  display: flex;
+  transition: transform 0.3s ease-in-out;
+  height: 100%;
+}
+
+.carousel-images img {
+  width: 100%;
+  flex-shrink: 0;
+  object-fit: cover;
+}
+
+.prev, .next {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(0,0,0,0.4);
+  border: none;
+  color: #fff;
+  font-size: 32px; /* أكبر */
+  padding: 8px 16px;
+  cursor: pointer;
+  border-radius: 6px;
+  z-index: 2;
+}
+
+.prev { left: 10px; }
+.next { right: 10px; }
+</style>
+
+<script>
+document.querySelectorAll('.project').forEach(project => {
+  const imagesContainer = project.querySelector('.carousel-images');
+  if (!imagesContainer) return; // لو المشروع ما فيه carousel
+  const images = imagesContainer.querySelectorAll('img, video');
+  let currentIndex = 0;
+
+  project.querySelector('.next').addEventListener('click', () => {
+    currentIndex = (currentIndex + 1) % images.length;
+imagesContainer.style.transform = `translateX(-${currentIndex * 100}%)`;
+  });
+
+  project.querySelector('.prev').addEventListener('click', () => {
+    currentIndex = (currentIndex - 1 + images.length) % images.length;
+imagesContainer.style.transform = `translateX(-${currentIndex * 100}%)`;
+  });
+
+});
+</script>
+
+
+
+<style>
+  #contactForm input, #contactForm textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 15px;
+  }
+  #contactForm button {
+    background-color: #222;
+    color: #fff;
+    border: none;
+    padding: 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+  #contactForm button:hover {
+    background-color: #444;
+  }
+  @media(min-width:768px){
+    #contactForm textarea{
+      min-height:150px;
+    }
+  }
+</style>
+
+ 
+
+<div style="display:flex; gap:20px; flex-wrap:wrap; align-items:flex-start; margin-top:12px;">
+
+  <!-- Contact Info -->
+  <div id="contact-info" style="flex:1; min-width:250px; color:var(--muted); display:flex; flex-direction:column; gap:8px;">
+     <div><strong>Social </strong>
+    <div><strong>Email:</strong> <a href="mailto:omarshalash34@gmail.com">omarshalash34@gmail.com</a></div>
+    <div><strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/omar-shalash" target="_blank">omar-shalash</a></div>
+     </div>
+  <!-- Aside -->
+  <aside style="flex:1; min-width:250px; padding:18px; border-radius:12px; background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));">
+    <h4 style="margin-top:0">Availability</h4>
+    <p class="muted">Freelance & full-time opportunities. Available for remote and on-site (Egypt).</p>
+
+    <h4 style="margin-top:14px">Skills</h4>
+    <div class="tags" style="margin-top:8px">
+      <span class="tag">Networking</span>
+      <span class="tag">Linux</span>
+      <span class="tag">HTML/CSS/JS</span>
+      <span class="tag">Performance</span>
+    </div>
+
+    <h4 style="margin-top:14px">Quick Links</h4>
+    <div style="display:flex; gap:8px; margin-top:8px; flex-direction:column">
+      <a class="btn" href="#projects">Projects</a>
+      <a class="btn" href="my cv.pdf" onclick="downloadResume()">Download CV</a>
+      <a class="btn" href="#contact">Hire me</a>
+    </div>
+  </aside>
+
+</div>
+
+</div>
+<footer style="margin-top:40px; padding:20px; text-align:center; color:var(--muted); background:rgba(0,0,0,0.05); border-radius:12px;">
+  <div>© 2025 Omar Shalash — All rights reserved.</div>
+</footer>
+  
+
+<script>
+function scrollToId(id){
+  const el = document.getElementById(id);
+  if(el){
+    el.scrollIntoView({ behavior: 'smooth' });
+  }
+}
+</script>
+
